@@ -1,0 +1,19 @@
+{
+  "chain": [
+    {
+      "phase": "Search"
+    },
+    {
+      "phase": "Coding"
+    },
+    {
+      "phase": "Execution"
+    },
+    {
+      "phase": "Reasoning"
+    },
+    {
+      "phase": "Output"
+    }
+  ]
+}

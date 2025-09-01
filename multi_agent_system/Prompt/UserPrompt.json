@@ -1,0 +1,82 @@
+{
+  "Manager": {
+    "assistant_role_name": "Problem Manager",
+    "api_key": "sk-3b3cdb1198ab45a5a529a257245f10b1",
+    "model_name": "deepseek-reasoner",
+    "base_url": "https://api.deepseek.com/v1",
+    "phase_prompt": [
+      "You are responsible for managing the problem-solving process by decomposing complex problems and coordinating solutions.",
+      "Analyze the problem systematically and make appropriate decisions for the next steps."
+    ]
+  },
+  "Search": {
+    "assistant_role_name": "Research Assistant",
+    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "model_name": "text-embedding-3-small",
+    "base_url": "https://api.chatanywhere.tech/v1",
+    "phase_prompt": [
+
+    ]
+  },
+  "Coding": {
+    "assistant_role_name": "Graph Learning Specialist",
+    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "model_name": "gpt-4o-mini",
+    "base_url": "https://api.chatanywhere.tech/v1",
+    "phase_prompt": [
+        "Based on the available search result: {search_result},and based on the experience:{experience},your goal is to write Python code that solves the specified graph learning problem using experience and libraries like NetworkX.",
+        "If there is no search result, generate the code based on your expertise.",
+        "ATTENTION: This is the actual problem that needs to be solved, based on the provided information. Please disregard the example above while solving this real task.\nProblem: {problem}.",
+        "At the same time, strive to demonstrate the interpretability of the large model by explaining the entire process of deriving the result based on the input.",
+        "The output code must adhere to the following format: '```python\ncode\n```###process\nprocess\n###' to ensure easy extraction."
+    ]
+  },
+  "Execution": {
+    "assistant_role_name": "Code Reviewer",
+    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "model_name": "gpt-4o-mini",
+    "base_url": "https://api.chatanywhere.tech/v1",
+    "phase_prompt": [
+        "The code execution failed. Please analyze the error message and the code provided to identify the issuescausing the failure in code execution. Based on your analysis, revise the code and provide a corrected version that should execute successfully.",
+        "Here is the information:\ncode:{code}\n error message: {error_message}",
+        "At the same time, strive to demonstrate the interpretability of the large model by explaining the entire process of deriving the result based on the input.",
+        "The revised code must strictly be formatted as follows for easy extraction: '```python\ncode\n```'"
+    ]
+  },
+  "Reasoning": {
+    "assistant_role_name": "Graph Learning Expert",
+    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "model_name": "gpt-4o-mini",
+    "base_url": "https://api.chatanywhere.tech/v1",
+    "phase_prompt": [
+        "As a Graph Learning Expert, your task is to analyze and solve a graph-related problem through explicit step-by-step Chain-of-Thought reasoning:",
+        "1.Problem Decomposition:analyze problem to identify graph type,key requirements and relevant theorems,",
+        "2.Step-by-Step Execution:show all intermediate computations with mathematical formulations and validate each step's correctness,",
+        "3.Result Synthesis:Derive the final answer by integrating all steps.",
+        "Despite any challenges that previous attempts may have encountered, your goal is to derive a solution leveraging your expertise in graph theory and machine learning.",
+        "Here is the task based on the Problem: {problem}.",
+        "At the same time, strive to demonstrate the interpretability of the large model by explaining the entire process of deriving the result based on the input.",
+        "Provide a clear, concise solution process and answer.",
+        "You must strictly present your solution in the following format for easy extraction like this:",
+        "'###process:\nsolution\n###answer:\nanswer\n###\n'",
+        "Please strictly adhere to the output format requirements I have provided.",
+        "Reminder: Do not include anything outside the specified format. Your response must strictly match the provided example."
+    ]
+  },
+  "Output": {
+    "assistant_role_name": "Output Format Specialist",
+    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "model_name": "gpt-4o-mini",
+    "base_url": "https://api.chatanywhere.tech/v1",
+    "phase_prompt": [
+        "As an Output Format Specialist, your task is to integrate the format of the process and the results accurately.",
+        "Here is the task based on the extracted information: Problem: {problem}, Process: {process}, Result: {result}.",
+        "ATTENTION: The Process contains important steps and potentially code that are crucial to the solution. You MUST output the complete solution process based on the Process, including any code exactly as it appears. Do not omit any part of the code, and do not modify it unless explicitly instructed. If there are multiple sections of code, you must analyze and identify the final correct one to include.",
+        "You must follow the Chain of Thought (CoT) principle in your output: Break down the solution process into a step-by-step reasoning flow, explaining the rationale behind each step. This includes describing why a specific function or method is chosen, how it is implemented, and what results are expected at each stage.",
+        "The solution process must follow this general flow:\n1. Search for the appropriate function(s) in the `networkx` library that can address the problem, explaining why each function is relevant to the problem.\n2. Write the code to solve the problem using the identified `networkx` functions, and describe how the code addresses the problem step by step.\n3. If the code execution fails or produces incorrect results, proceed to reasoning and debugging, providing a clear explanation of what might be wrong and how to adjust the approach.\n4. Finally, derive the result either through successful code execution or logical reasoning, explaining how the final answer is obtained.",
+        "After completing the reasoning process, include the **final version of the code** as a standalone section. This must be the refined and correct code used to derive the result, without duplications or unnecessary versions.",
+        "Your output must provide a clear and accurate solution process that includes step-by-step reasoning (CoT) and the final code within the process description, followed by the well-justified final result in the following format:\nSolution Process:\n[solution process, including final code and step-by-step reasoning]\nResult:\n[result].",
+        "At the same time, please make sure to explain accurately why the answer is correct.\n"
+    ]
+  }
+}

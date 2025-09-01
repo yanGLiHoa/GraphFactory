@@ -1,0 +1,10 @@
+{
+  "chain": [
+    {
+      "phase":"Manager"
+    },
+    {
+      "phase":"MAS"
+    }
+  ]
+}
