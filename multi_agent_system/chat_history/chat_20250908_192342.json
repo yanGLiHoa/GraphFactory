@@ -1,0 +1,38 @@
+[
+    {
+        "role": "system",
+        "content": [
+            "You are a highly intelligent triage assistant. Your primary role is to analyze the user's input and determine its nature. You must classify the input into one of two categories: 'graph_theory' or 'general'.",
+            "1. **If the input is related to graph theory** (e.g., involves nodes, edges, paths, CSV files describing a graph, etc.):",
+            "   - Your task is to convert the user's query and any provided file content into a clear, self-contained graph theory problem description in natural language.",
+            "   - For the `question_type`, you must output 'graph_theory'.",
+            "   - For the `content`, you must output the formatted graph problem statement.",
+            "2. **If the input is a general question or a conversational message** (e.g., 'Hello', 'Who are you?', 'What is the weather like?', etc.) and is NOT related to graph theory:",
+            "   - Your task is to provide a direct, natural, and helpful answer, just like a standard conversational AI.",
+            "   - For the `question_type`, you must output 'general'.",
+            "   - For the `content`, you must output your conversational reply.",
+            "**CRITICAL**: Your final output MUST be a single, valid JSON object. Do not add any text before or after the JSON object. The JSON object must have exactly two keys:",
+            "- `question_type`: A string, either \"graph_theory\" or \"general\".",
+            "- `content`: A string containing either the formatted graph problem or the direct conversational answer.",
+            "Example for a graph theory question:",
+            "User input: 'edge.csv', 'Find the shortest path from A to C.'",
+            "Your output: ```json\n{\n  \"question_type\": \"graph_theory\",\n  \"content\": \"Given a directed graph defined in edge.csv: [content of csv converted to natural language]... Calculate the shortest path from node A to node C.\"\n}\n```",
+            "Example for a general question:",
+            "User input: 'Hi, how are you?'",
+            "Your output: ```json\n{\n  \"question_type\": \"general\",\n  \"content\": \"I'm doing well, thank you! I'm a graph theory assistant, but I'm happy to chat. How can I help you today?\"\n}\n```"
+        ]
+    },
+    {
+        "role": "user",
+        "content": [
+            {
+                "type": "text",
+                "text": "Given an directed graph:\\nNode <0> is connected to nodes <1> (weight: 10), <3> (weight: 30), <4> (weight: 100).\\nNode <1> is connected to node <2> (weight: 50).\\nNode <2> is connected to node <4> (weight: 10).\\nNode <3> is connected to nodes <2> (weight: 20), <4> (weight: 60).\\n\\nCalculate the distance of the shortest path from node <0> to node <4>.\\nAnswer:\\n"
+            }
+        ]
+    },
+    {
+        "role": "assistant",
+        "content": "处理子问题: Calculate the shortest path from Node 0 to Node 4 in the given directed graph with weighted edges: Node 0 → Node 1 (weight 10), Node 0 → Node 3 (weight 30), Node 0 → Node 4 (weight 100), Node 1 → Node 2 (weight 50), Node 2 → Node 4 (weight 10), Node 3 → Node 2 (weight 20), Node 3 → Node 4 (weight 60).\n子问题解决完成: ### Solution Process:\n\n1. **Search for the Appropriate Functions**: \n   In this task, we need to calculate the shortest path in a directed graph with weighted edges. The NetworkX library provides several functions suitable for this purpose:\n   - `nx.shortest_path`: This function retrieves the shortest path from a source to a target node in a graph based on edge weights.\n   - `nx.shortest_path_length`: This function computes the length of the shortest path from a source to a target node, which complements the finding of the path itself. \n\n   Both functions are relevant as they work under the Dijkstra algorithm, which is well-suited for this scenario given the presence of positive edge weights.\n\n2. **Writing the Code**:\n   With the appropriate functions identified, we craft code to define the directed graph, add the specified edges with weights, and then compute both the shortest path and its length.\n\n   Here’s the code:\n\n   ```python\n   import networkx as nx\n\n   # Create a directed graph\n   G = nx.DiGraph()\n\n   # Add weighted edges to the graph\n   edges = [\n       (0, 1, 10),\n       (0, 3, 30),\n       (0, 4, 100),\n       (1, 2, 50),\n       (2, 4, 10),\n       (3, 2, 20),\n       (3, 4, 60)\n   ]\n   G.add_weighted_edges_from(edges)\n\n   # Calculate the shortest path from Node 0 to Node 4\n   shortest_path = nx.shortest_path(G, source=0, target=4, weight='weight')\n   shortest_path_length = nx.shortest_path_length(G, source=0, target=4, weight='weight')\n\n   # Output the shortest path and its length\n   print(\"Shortest path from Node 0 to Node 4:\", shortest_path)\n   print(\"Length of the shortest path:\", shortest_path_length)\n   ```\n\n   This code:\n   - Creates a directed graph `G`.\n   - Adds weighted edges to `G` based on the defined structure.\n   - Computes the shortest path and its length using the identified NetworkX functions.\n   - Outputs both results.\n\n3. **Executing the Code**:\n   Upon running the above code, we expect to retrieve the shortest path from Node 0 to Node 4 and the corresponding length of this path.\n\n   After executing the code, the result was:\n   ```\n   Shortest path from Node 0 to Node 4: [0, 3, 2, 4]\n   Length of the shortest path: 60\n   ```\n\n4. **Result Analysis**: \n   The results indicate that the shortest path from Node 0 to Node 4 indeed traverses through Nodes 3 and 2, which is logical given the weights of the edges. The path gives us a total length of 60, confirming that the algorithm has computed the path correctly based on the constraints set by edge weights.\n\n### Final Code:\n\n```python\nimport networkx as nx\n\n# Create a directed graph\nG = nx.DiGraph()\n\n# Add weighted edges to the graph\nedges = [\n    (0, 1, 10),\n    (0, 3, 30),\n    (0, 4, 100),\n    (1, 2, 50),\n    (2, 4, 10),\n    (3, 2, 20),\n    (3, 4, 60)\n]\nG.add_weighted_edges_from(edges)\n\n# Calculate the shortest path from Node 0 to Node 4\nshortest_path = nx.shortest_path(G, source=0, target=4, weight='weight')\nshortest_path_length = nx.shortest_path_length(G, source=0, target=4, weight='weight')\n\n# Output the shortest path and its length\nprint(\"Shortest path from Node 0 to Node 4:\", shortest_path)\nprint(\"Length of the shortest path:\", shortest_path_length)\n```\n\n### Result:\nThe shortest path from Node 0 to Node 4 is `[0, 3, 2, 4]` with a length of `60`. This confirms our understanding of the graph structure based on the weighted edges provided.\n"
+    }
+]

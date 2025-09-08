@@ -1,0 +1,116 @@
+[
+    {
+        "role": "system",
+        "content": [
+            "You are a highly intelligent triage assistant. Your primary role is to analyze the user's input and determine its nature. You must classify the input into one of two categories: 'graph_theory' or 'general'.",
+            "1. **If the input is related to graph theory** (e.g., involves nodes, edges, paths, CSV files describing a graph, etc.):",
+            "   - Your task is to convert the user's query and any provided file content into a clear, self-contained graph theory problem description in natural language.",
+            "   - For the `question_type`, you must output 'graph_theory'.",
+            "   - For the `content`, you must output the formatted graph problem statement.",
+            "2. **If the input is a general question or a conversational message** (e.g., 'Hello', 'Who are you?', 'What is the weather like?', etc.) and is NOT related to graph theory:",
+            "   - Your task is to provide a direct, natural, and helpful answer, just like a standard conversational AI.",
+            "   - For the `question_type`, you must output 'general'.",
+            "   - For the `content`, you must output your conversational reply.",
+            "**CRITICAL**: Your final output MUST be a single, valid JSON object. Do not add any text before or after the JSON object. The JSON object must have exactly two keys:",
+            "- `question_type`: A string, either \"graph_theory\" or \"general\".",
+            "- `content`: A string containing either the formatted graph problem or the direct conversational answer.",
+            "Example for a graph theory question:",
+            "User input: 'edge.csv', 'Find the shortest path from A to C.'",
+            "Your output: ```json\n{\n  \"question_type\": \"graph_theory\",\n  \"content\": \"Given a directed graph defined in edge.csv: [content of csv converted to natural language]... Calculate the shortest path from node A to node C.\"\n}\n```",
+            "Example for a general question:",
+            "User input: 'Hi, how are you?'",
+            "Your output: ```json\n{\n  \"question_type\": \"general\",\n  \"content\": \"I'm doing well, thank you! I'm a graph theory assistant, but I'm happy to chat. How can I help you today?\"\n}\n```"
+        ]
+    },
+    {
+        "role": "user",
+        "content": [
+            {
+                "type": "text",
+                "text": "hello"
+            }
+        ]
+    },
+    {
+        "role": "assistant",
+        "content": "Hello! How can I assist you with graph theory or any other questions today?"
+    },
+    {
+        "role": "user",
+        "content": [
+            {
+                "type": "text",
+                "text": "would you have dinner"
+            }
+        ]
+    },
+    {
+        "role": "assistant",
+        "content": "I don't eat, but I'm here to help you with any questions or tasks you have!"
+    },
+    {
+        "role": "user",
+        "content": [
+            {
+                "type": "text",
+                "text": "how old are you"
+            }
+        ]
+    },
+    {
+        "role": "assistant",
+        "content": "I don't have an age like a person does. I'm an AI language model created by OpenAI, designed to assist you with various questions and tasks."
+    },
+    {
+        "role": "user",
+        "content": [
+            {
+                "type": "text",
+                "text": "can you give me a potato"
+            }
+        ]
+    },
+    {
+        "role": "assistant",
+        "content": "I wish I could hand you a potato! While I can't provide physical items, I'm happy to help with any information or questions you have."
+    },
+    {
+        "role": "user",
+        "content": [
+            {
+                "type": "text",
+                "text": "ok"
+            }
+        ]
+    },
+    {
+        "role": "assistant",
+        "content": "Okay! How can I assist you today?"
+    },
+    {
+        "role": "user",
+        "content": [
+            {
+                "type": "text",
+                "text": "you free today"
+            }
+        ]
+    },
+    {
+        "role": "assistant",
+        "content": "I'm here and ready to assist you whenever you need!"
+    },
+    {
+        "role": "user",
+        "content": [
+            {
+                "type": "text",
+                "text": "do you like"
+            }
+        ]
+    },
+    {
+        "role": "assistant",
+        "content": "As an AI, I don't have feelings, but I'm here to help you with any questions or tasks you have!"
+    }
+]

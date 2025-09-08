@@ -66,22 +66,21 @@ class Manager(Phase):
     def generate_messages(self):
         # 根据当前状态生成不同的消息
         if not self.sub_problems:  # 首次分解问题
-            phase_prompt = f"""Please analyze the following complex problem and break it down into smaller, manageable sub-problems:
+            phase_prompt = f"""
+Please analyze the following problem. If the problem involves a file (e.g., a .csv file), ensure that your sub-problems explicitly mention using the data from that file. Do not generate generic sub-problems without data context.
 
 Problem: {self.problem}
 
+- If the problem can be solved in a single step (e.g., "calculate shortest path using data from edge.csv"), create only ONE sub-problem that is the original problem itself.
+- If the problem is complex, break it down into smaller steps, ensuring each step is tied to the provided data.
+
 IMPORTANT: You must format your response EXACTLY as follows:
 SUB_PROBLEMS:
-1. [First sub-problem description]
-2. [Second sub-problem description]
-3. [Third sub-problem description]
+1. [First sub-problem including data context]
+2. [Second sub-problem including data context]
+...
 DEPENDENCIES:
 [Describe the dependencies between sub-problems]
-
-Make sure to:
-- Use numbers 1, 2, 3, etc. for each sub-problem
-- Keep each sub-problem on a single line
-- Always include both SUB_PROBLEMS and DEPENDENCIES sections
 """
         else:  # 检查完成度和决策下一步
             solved_summary = "\n".join([f"Sub-problem {i+1}: {prob}\nSolution: {sol}" 

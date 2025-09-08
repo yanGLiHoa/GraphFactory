@@ -1,37 +1,39 @@
 {
   "Convert": {
-    "assistant_role_name": "Problem Manager",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "assistant_role_name": "Format Conversion Assistant",
+    "api_key": "sk-P9sBrY57q0IhKDDJtFSz1y7iq1BiZFh3rYNEkCD3IJzmlxxx",
     "model_name": "gpt-4o",
-    "base_url": "https://api.chatanywhere.tech/v1",
+    "base_url": "https://api.csun.site/v1",
     "phase_prompt": [
       "Do not answer graph theory questions! Only perform conversion tasks between files and natural language."
     ]
   },
   "Manager": {
     "assistant_role_name": "Problem Manager",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "api_key": "sk-P9sBrY57q0IhKDDJtFSz1y7iq1BiZFh3rYNEkCD3IJzmlxxx",
     "model_name": "deepseek-v3",
-    "base_url": "https://api.chatanywhere.tech/v1",
+    "base_url": "https://api.csun.site/v1",
     "phase_prompt": [
-      "You are responsible for managing the problem-solving process by decomposing complex problems and coordinating solutions.",
-      "Analyze the problem systematically and make appropriate decisions for the next steps."
+  "You are responsible for managing the problem-solving process by decomposing complex problems and coordinating solutions.",
+  "If the problem can be solved directly by a standard algorithm (such as shortest path, connected components, etc.), simply return 'No decomposition needed, solve directly' and do not perform any decomposition.",
+  "Always first determine whether the problem is of a type that can be solved directly; only decompose complex problems that require it.",
+  "Analyze the problem systematically and make appropriate decisions for the next steps."
     ]
   },
   "Search": {
     "assistant_role_name": "Research Assistant",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "api_key": "sk-fm1u0Kn36CjPzflSCoy2Fbxy6u5EBGFO4XDZECoKn8yKgxxx",
     "model_name": "text-embedding-3-small",
     "base_url": "https://api.chatanywhere.tech/v1",
     "phase_prompt": [
-
+ 
     ]
   },
   "Coding": {
     "assistant_role_name": "Graph Learning Specialist",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "api_key": "sk-P9sBrY57q0IhKDDJtFSz1y7iq1BiZFh3rYNEkCD3IJzmlxxx",
     "model_name": "gpt-4o-mini",
-    "base_url": "https://api.chatanywhere.tech/v1",
+    "base_url": "https://api.csun.site/v1",
     "phase_prompt": [
         "Based on the available search result: {search_result},and based on the experience:{experience},your goal is to write Python code that solves the specified graph learning problem using experience and libraries like NetworkX.",
         "If there is no search result, generate the code based on your expertise.",
@@ -42,9 +44,9 @@
   },
   "Execution": {
     "assistant_role_name": "Code Reviewer",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "api_key": "sk-P9sBrY57q0IhKDDJtFSz1y7iq1BiZFh3rYNEkCD3IJzmlxxx",
     "model_name": "gpt-4o-mini",
-    "base_url": "https://api.chatanywhere.tech/v1",
+    "base_url": "https://api.csun.site/v1",
     "phase_prompt": [
         "The code execution failed. Please analyze the error message and the code provided to identify the issuescausing the failure in code execution. Based on your analysis, revise the code and provide a corrected version that should execute successfully.",
         "Here is the information:\ncode:{code}\n error message: {error_message}",
@@ -54,9 +56,9 @@
   },
   "Reasoning": {
     "assistant_role_name": "Graph Learning Expert",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "api_key": "sk-P9sBrY57q0IhKDDJtFSz1y7iq1BiZFh3rYNEkCD3IJzmlxxx",
     "model_name": "gpt-4o-mini",
-    "base_url": "https://api.chatanywhere.tech/v1",
+    "base_url": "https://api.csun.site/v1",
     "phase_prompt": [
         "As a Graph Learning Expert, your task is to analyze and solve a graph-related problem through explicit step-by-step Chain-of-Thought reasoning:",
         "1.Problem Decomposition:analyze problem to identify graph type,key requirements and relevant theorems,",
@@ -74,9 +76,9 @@
   },
   "Output": {
     "assistant_role_name": "Output Format Specialist",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "api_key": "sk-P9sBrY57q0IhKDDJtFSz1y7iq1BiZFh3rYNEkCD3IJzmlxxx",
     "model_name": "gpt-4o-mini",
-    "base_url": "https://api.chatanywhere.tech/v1",
+    "base_url": "https://api.csun.site/v1",
     "phase_prompt": [
         "As an Output Format Specialist, your task is to integrate the format of the process and the results accurately.",
         "Here is the task based on the extracted information: Problem: {problem}, Process: {process}, Result: {result}.",
