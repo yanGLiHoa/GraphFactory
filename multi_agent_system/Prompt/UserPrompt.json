@@ -1,7 +1,7 @@
 {
   "Manager": {
     "assistant_role_name": "Problem Manager",
-    "api_key": "sk-3b3cdb1198ab45a5a529a257245f10b1",
+    "api_key": "sk-3b3cdb1198ab45a5a529a257245f1xxx",
     "model_name": "deepseek-reasoner",
     "base_url": "https://api.deepseek.com/v1",
     "phase_prompt": [
@@ -11,7 +11,7 @@
   },
   "Search": {
     "assistant_role_name": "Research Assistant",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHxxx",
     "model_name": "text-embedding-3-small",
     "base_url": "https://api.chatanywhere.tech/v1",
     "phase_prompt": [
@@ -20,7 +20,7 @@
   },
   "Coding": {
     "assistant_role_name": "Graph Learning Specialist",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHxxx",
     "model_name": "gpt-4o-mini",
     "base_url": "https://api.chatanywhere.tech/v1",
     "phase_prompt": [
@@ -33,7 +33,7 @@
   },
   "Execution": {
     "assistant_role_name": "Code Reviewer",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHxxx",
     "model_name": "gpt-4o-mini",
     "base_url": "https://api.chatanywhere.tech/v1",
     "phase_prompt": [
@@ -45,7 +45,7 @@
   },
   "Reasoning": {
     "assistant_role_name": "Graph Learning Expert",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHxxx",
     "model_name": "gpt-4o-mini",
     "base_url": "https://api.chatanywhere.tech/v1",
     "phase_prompt": [
@@ -65,7 +65,7 @@
   },
   "Output": {
     "assistant_role_name": "Output Format Specialist",
-    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHIzw",
+    "api_key": "sk-nWHUBYxmz2kQM6dOj4zjaBYWEtFrR2vZzGrmnqpi6ETEHxxx",
     "model_name": "gpt-4o-mini",
     "base_url": "https://api.chatanywhere.tech/v1",
     "phase_prompt": [
